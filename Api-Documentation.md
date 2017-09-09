@@ -19,3 +19,71 @@ If you got the identity token set the `X-JWT-Token` header on the requests that 
 **Codes:**
 * **200 (StatusOK)**: Everything is ok and the identity will be in the response body
 * **400 (StatusBadRequest)**: There was a error and the response body will be empty
+----
+### Get User Stats: `/user`
+**Method:** GET _(Auth Required)_
+
+**Response:**
+```
+{
+  "submitted": 0,
+  "checked": 1,
+  "points": 10
+}
+```
+**Codes:**
+* **200 (StatusOK)**: Everything is ok and the user stats will be in the response body
+* **401 (StatusUnauthorized)**: X-JWT-Token header missing or token corrupt
+----
+### Submit Proxies: `/submit`
+**Method:** POST _(Auth Required)_
+
+**Post Body:**
+```
+{
+  "proxies": ["123.13.234.41:3192", "..."]
+}
+```
+
+**Response:**
+```
+```
+
+**Codes:**
+* **200 (StatusOK)**: Everything is ok. Proxies will be checked and you will be rewarded for working ones.
+----
+### Get Checkable Proxy: `/check`
+**Method:** GET _(Auth Required)_
+
+**Response:**
+```
+{
+  "token": "check-token",
+  "ip": "217.182.76.229",
+  "port": 8888,
+  "protocol": "Http"
+}
+```
+**Codes:**
+* **200 (StatusOK)**: Everything is ok and the user stats will be in the response body
+* **401 (StatusUnauthorized)**: X-JWT-Token header missing or token corrupt
+* **404 (StatusNotFound)**: No proxy needs to be checked. Please wait a moment.
+----
+### Submit Proxy Check Result: `/check`
+**Method:** POST _(Auth Required)_
+
+**Post Body:**
+```
+{
+  "token": "check-token",
+  "alive": true,
+  "ms": 1341
+}
+```
+
+**Response:**
+```
+```
+
+**Codes:**
+* **200 (StatusOK)**: Everything is ok. Proxy check results will be evaluated and you will be rewarded.
