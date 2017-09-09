@@ -2,6 +2,8 @@
 
 The basic concept of the API is to retrieve a identity token from the `/new` route and save this identity somewhere. If the identity token is lost there is no other way to get the identity and you lose your points. How the user saves the identity is up to him or the program it uses.
 
+If you got your identity token you can now start and get proxies that you should check. If you run a **GET** request on the `/check` route you will receive a token that identifies this request together with the IP, Port and Protocol the proxy that you should check uses. You then check the given proxy and **POST** the result back on the `/check` route. The post body should contain a JSON object containing the token from the former request, a bool if the proxy is alive and the ms it took to respond and access a site.
+
 # Authentication
 
 If you got the identity token set the `X-JWT-Token` header on the requests that need authentication.
